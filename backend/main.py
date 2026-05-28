@@ -1,12 +1,20 @@
+import os
+
 import httpx
 import json
 import re
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-DEEPSEEK_API_KEY = "sk-a3e2a89e2913419f9ba72f7bbe423ec7"
+DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY")
+AMAP_API_KEY = os.environ.get("AMAP_API_KEY")
+
+if not DEEPSEEK_API_KEY:
+    raise RuntimeError("环境变量 DEEPSEEK_API_KEY 未设置！")
+if not AMAP_API_KEY:
+    raise RuntimeError("环境变量 AMAP_API_KEY 未设置！")
+
 DEEPSEEK_API_URL = "https://api.deepseek.com/v1/chat/completions"
-AMAP_API_KEY = "6b89d0be4c687f928aa4fc18f4865cdc"
 
 app = FastAPI()
 
