@@ -1,0 +1,20 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        // 高德官方 Maven 仓库
+        maven { url 'https://maven.amap.com/repository/release' }
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.4.2'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        // 高德官方 Maven 仓库
+        maven { url 'https://maven.amap.com/repository/release' }
+    }
+}

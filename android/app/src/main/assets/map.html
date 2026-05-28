@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>行程地图</title>
+    <style>
+        body, html, #container { margin:0; padding:0; width:100%; height:100%; }
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script>
+    window.AMAP_KEY = "064b1756a9c53304cbc191de51e8d348";
+</script>
+<script src="https://webapi.amap.com/maps?v=1.4.15&key=" + window.AMAP_KEY + "&plugin=AMap.Polyline,AMap.Marker"></script>
+<script>
+    var map = new AMap.Map('container', {
+        zoom: 12
+    });
+
+    // 接收 Android 传过来的坐标数据
+    function setPoints(lats, lngs, titles) {
+        var points = [];
+        for (var i = 0; i < lats.length; i++) {
+            var lnglat = [lngs[i], lats[i]];
+            points.push(lnglat);
+            var marker = new AMap.Marker({
+                position: lnglat,
+                title: titles[i],
+                map: map
+            });
+        }
+        if (points.length > 1) {
+            var polyline = new AMap.Polyline({
+                path: points,
+                strokeColor: "#1976D2",
+                strokeWeight: 6,
+                map: map
+            });
+        }
+        if (points.length > 0) {
+            map.setCenter(points[0]);
+            map.setFitView(null, false, [60, 60, 60, 60]); // 自适应显示所有点
+        }
+    }
+</script>
+</body>
+</html>

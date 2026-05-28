@@ -1,0 +1,23 @@
+# Python
+backend/__pycache__/
+backend/*.pyc
+backend/.env
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+android/*.iml
+android/.idea/
+android/gradle/wrapper/gradle-wrapper.jar
+
+# OS
+.DS_Store
+Thumbs.db"" 
+"# Gradle" 
+"gradle-*.zip" 
+"android/.gradle/" 
+"android/build/" 
+"android/app/build/" 
+"android/local.properties" 
